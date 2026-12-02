@@ -10,6 +10,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -28,6 +29,9 @@ public class Taco {
   private String name;
 
   private Date createdAt = new Date();
+
+  @ManyToOne
+  private User user;
 
   @Size(min=1, message="You must choose at least 1 ingredient")
   @ManyToMany()
